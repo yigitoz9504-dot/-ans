@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Barışalım mı?</title>
+    <style>
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            background-color: #fde2e4; /* Yumuşak pembe bir arka plan */
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+            overflow: hidden;
+            text-align: center;
+        }
+
+        .container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        h1 {
+            font-size: 2.5em;
+            color: #d90429;
+            margin-bottom: 20px;
+        }
+
+        .gif {
+            width: 250px;
+            height: 250px;
+            margin-bottom: 30px;
+        }
+
+        .buttons {
+            display: flex;
+            gap: 20px; /* Butonlar arası boşluk */
+            align-items: center;
+        }
+
+        button {
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            font-size: 1.2em;
+            font-weight: bold;
+            padding: 15px 30px;
+            transition: all 0.3s ease; /* Yumuşak geçiş efekti */
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        #evetBtn {
+            background-color: #4caf50; /* Yeşil */
+            color: white;
+        }
+
+        #hayirBtn {
+            background-color: #f44336; /* Kırmızı */
+            color: white;
+        }
+
+        #sonuc {
+            display: none; /* Başlangıçta gizli */
+            text-align: center;
+        }
+
+        #sonuc h1 {
+            color: #2a9d8f;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="soruAlani" class="container">
+        <h1>Tekrar barışalım mı? Lütfeeen...</h1>
+        <img src="https://media1.tenor.com/m/l1h-Z41nF5AAAAAC/pleading-begging.gif" alt="Yalvaran sevimli karakter" class="gif">
+        <div class="buttons">
+            <button id="evetBtn">EVET!</button>
+            <button id="hayirBtn">Hayır</button>
+        </div>
+    </div>
+
+    <div id="sonuc" class="container">
+        <h1>İşte bu be! Yaşasın! ❤️</h1>
+        <img src="https://media1.tenor.com/m/g9H--_3Q1p8AAAAAC/peach-goma-love.gif" alt="Sevinen karakterler" class="gif">
+    </div>
+
+
+    <script>
+        const evetBtn = document.getElementById('evetBtn');
+        const hayirBtn = document.getElementById('hayirBtn');
+        const soruAlani = document.getElementById('soruAlani');
+        const sonucAlani = document.getElementById('sonuc');
+
+        let evetBuyukluk = 1;
+        let hayirBuyukluk = 1;
+        const buyumeOrani = 0.25; // Evet butonu bu oranda büyüyecek
+        const kuculmeOrani = 0.15; // Hayır butonu bu oranda küçülecek
+
+        const hayirMesajlari = [
+            "Emin misin?",
+            "Bak son kararın mı?",
+            "Çok üzülürüm ama...",
+            "Bir daha düşün bence?",
+            "Kırma beni :(",
+            "Ama neden?",
+            "Lütfen...",
+            "Kayboluyorum bak...",
+            "Minicik kalacağım...",
+            "Son bir şans?"
+        ];
+        let mesajIndex = 0;
+
+        hayirBtn.addEventListener('click', () => {
+            // SADECE EVET BUTONUNU BÜYÜT
+            evetBuyukluk += buyumeOrani;
+            evetBtn.style.transform = `scale(${evetBuyukluk})`;
+
+            // SADECE HAYIR BUTONUNU KÜÇÜLT
+            hayirBuyukluk -= kuculmeOrani;
+            hayirBtn.style.transform = `scale(${hayirBuyukluk})`;
+
+            // Hayır butonunun yazısını değiştir
+            if (mesajIndex < hayirMesajlari.length) {
+                hayirBtn.innerText = hayirMesajlari[mesajIndex];
+                mesajIndex++;
+            } else {
+                mesajIndex = 0;
+                hayirBtn.innerText = hayirMesajlari[mesajIndex];
+            }
+        });
+
+        evetBtn.addEventListener('click', () => {
+            // Soru alanını gizle, sonuç alanını göster
+            soruAlani.style.display = 'none';
+            sonucAlani.style.display = 'flex';
+        });
+    </script>
+
+</body>
+</html>
